@@ -1,0 +1,234 @@
+  <!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>제스트웨어 | 솔루션</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .vendor-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .vendor-card { background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:18px; box-shadow:0 8px 18px rgba(15,23,42,0.06);}
+    .vendor-logo { height:40px; display:flex; align-items:center; margin-bottom:10px;}
+    .vendor-logo img { max-height:36px; width:auto;}
+    .vendor-name { font-size:16px; font-weight:600; margin-bottom:6px;}
+    .vendor-desc { font-size:13px; color:#6b7280; margin-bottom:14px;}
+    .vendor-actions { text-align:right; }
+    .vendor-actions .btn-primary { font-size:13px; padding:7px 16px; }
+    @media (max-width:900px){ .vendor-grid{grid-template-columns:minmax(0,1fr);} }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+        <img src="images/zestlogo1.png" alt="Zestware 로고">
+      </a>
+    <nav>
+      <ul>
+        <li><a href="company.html">회사소개</a></li>
+        <li><a href="business.html">사업영역</a></li>
+        <li><a href="solutions.html" class="active">솔루션</a></li>
+        <li><a href="clients.html">주요고객</a></li>
+        <li><a href="contact.html">문의하기</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+    <div class="container">
+      <h1 class="page-title">소프트웨어 제품군</h1>
+      <p class="page-subtitle">Software List</p>
+  
+      <p style="margin-bottom:24px;font-size:14px;color:#4b5563;">
+        제스트웨어는 다양한 글로벌·국내 소프트웨어 벤더와 협력하여
+        고객에게 필요한 제품과 그에 맞는 라이선스를 안내합니다.
+      </p>
+  
+      <div class="vendor-grid">
+        <!-- 1. 클라우디움 (by Cyberdigm) -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+      <img src="images/cyberdigm_logo.png" alt="싸이버다임 로고">
+    </div>
+
+    <div class="vendor-titles">
+      <div class="vendor-product">싸이버다임</div>
+    </div>
+  </div>
+      <div class="vendor-chips left">
+        <span class="chip">클라우디움</span>
+        <span class="chip">문서중앙화</span>
+        <span class="chip">보안/접근통제</span>
+      </div>
+
+  <p class="vendor-desc">
+    클라우드 기반 문서 중앙화·협업 및 보안 솔루션. 파일 관리와 접근 통제를 통합 제공.
+  </p>
+
+  <div class="vendor-actions">
+    <a href="contact.html" class="btn-primary">견적문의</a>
+  </div>
+</article>
+        
+        <!-- 2. 넷맨 -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+              <img src="images/netman_logo.png" alt="넷맨 로고">
+            </div>
+            <div class="vendor-product">넷맨</div>
+          </div>
+          <div class="vendor-chips left">
+            <span class="chip">네트워크 접근제어</span>
+            <span class="chip">자산관리</span>
+            <span class="chip">보안정책 관리</span>
+          </div>
+          <p class="vendor-desc">
+            네트워크 접근제어(NAC), 자산관리, 보안 관제 솔루션으로
+            사내 단말과 네트워크를 통합 관리.
+          </p>
+          <div class="vendor-actions">
+            <a href="contact.html" class="btn-primary">견적문의</a>
+          </div>
+        </article>
+  
+        <!-- 3. 아이젝스 -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+              <img src="images/Izex_logo.png" alt="아이젝스 로고">
+            </div>
+            <div class="vendor-product">아이젝스</div>
+          </div>
+          <div class="vendor-chips left">
+            <span class="chip">시스템 관리</span>
+            <span class="chip">네트워크 운영</span>
+            <span class="chip">보안 모니터링</span>
+          </div>
+          <p class="vendor-desc">
+            시스템 관리·보안, 통합 관리 도구 등 엔터프라이즈 IT 운영을 위한
+            다양한 관리 솔루션 제공.
+          </p>
+          <div class="vendor-actions">
+            <a href="contact.html" class="btn-primary">견적문의</a>
+          </div>
+        </article>
+  
+        <!-- 5. Microsoft -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+              <img src="images/Microsoft_logo.png" alt="Microsoft 로고">
+            </div>
+            <div class="vendor-name">Microsoft</div>
+          </div>
+          <div class="vendor-chips left">
+            <span class="chip">Microsoft 365</span>
+            <span class="chip">기업용 플랫폼</span>
+            <span class="chip">클라우드 인프라</span>
+          </div>
+          <p class="vendor-desc">
+            Microsoft 365, Windows, Server 등 생산성 및 인프라 제품 라이선스.
+          </p>
+          <div class="vendor-actions">
+            <a href="contact.html" class="btn-primary">견적문의</a>
+          </div>
+        </article>
+  
+        <!-- 6. Adobe -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+              <img src="images/Adobe_logo.png" alt="Adobe 로고">
+            </div>
+            <div class="vendor-name">Adobe</div>
+          </div>
+          <div class="vendor-chips left">
+            <span class="chip">Creative Cloud</span>
+            <span class="chip">디자인 툴</span>
+            <span class="chip">영상 편집</span>
+          </div>
+          <p class="vendor-desc">
+            Photoshop, Illustrator, Premiere Pro 등 크리에이티브 클라우드 제품.
+          </p>
+          <div class="vendor-actions">
+            <a href="contact.html" class="btn-primary">견적문의</a>
+          </div>
+        </article>
+  
+        <!-- 7. Autodesk -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+              <img src="images/Autodesk_logo.png" alt="Autodesk 로고">
+            </div>
+            <div class="vendor-name">Autodesk</div>
+          </div>
+          <div class="vendor-chips left">
+            <span class="chip">CAD·BIM 소프트웨어</span>
+            <span class="chip">디지털 설계 플랫폼</span>
+            <span class="chip">AEC·제조 산업 솔루션</span>
+          </div>
+          <p class="vendor-desc">
+            AutoCAD, Revit 등 설계·엔지니어링 소프트웨어 및 컬렉션 라이선스.
+          </p>
+          <div class="vendor-actions">
+            <a href="contact.html" class="btn-primary">견적문의</a>
+          </div>
+        </article>
+  
+        <!-- 8. 안랩 -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+              <img src="images/Ahnlab_logo.jpg" alt="안랩 로고">
+            </div>
+            <div class="vendor-name">안랩</div>
+          </div>
+          <div class="vendor-chips left">
+            <span class="chip">통합 보안 솔루션</span>
+            <span class="chip">엔드포인트 보안</span>
+            <span class="chip">네트워크·클라우드 보안</span>
+          </div>
+          <p class="vendor-desc">
+            V3, EPP, 네트워크 보안 등 엔드포인트·서버·네트워크 통합 보안 솔루션.
+          </p>
+          <div class="vendor-actions">
+            <a href="contact.html" class="btn-primary">견적문의</a>
+          </div>
+        </article>
+  
+        <!-- 9. 비즈웰 -->
+        <article class="vendor-card">
+          <div class="vendor-header">
+            <div class="vendor-logo">
+              <img src="images/Biswell_logo.png" alt="비즈웰 로고">
+            </div>
+            <div class="vendor-name">비즈웰</div>
+          </div>
+          <div class="vendor-chips left">
+            <span class="chip">그룹웨어 솔루션</span>
+            <span class="chip">전자결재·업무관리</span>
+            <span class="chip">기업용 협업 플랫폼</span>
+          </div>
+          <p class="vendor-desc">
+            전자결재, 그룹웨어, 업무 포털 등 기업 업무 효율화를 위한 협업 솔루션.
+          </p>
+          <div class="vendor-actions">
+            <a href="contact.html" class="btn-primary">견적문의</a>
+          </div>
+        </article>
+  
+      </div>
+    </div>
+  </main>
+
+  <footer class="small-footer">
+    제스트웨어 (zestware) 사업자등록번호: 228-88-00891<br>
+    © zestware. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

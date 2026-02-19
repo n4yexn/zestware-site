@@ -1,0 +1,100 @@
+  <!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>제스트웨어 | 문의하기</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/zestlogo1.png" alt="Zestware 로고">
+      </a>
+    <nav>
+      <ul>
+        <li><a href="company.html">회사소개</a></li>
+        <li><a href="business.html">사업영역</a></li>
+        <li><a href="solutions.html">솔루션</a></li>
+        <li><a href="clients.html">주요고객</a></li>
+        <li><a href="contact.html" class="active">문의하기</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <h1 class="page-title">견적 및 문의하기</h1>
+    <p class="page-subtitle">Estimate / Contact</p>
+
+    <div class="card">
+      <!-- 실제로 메일로 보내고 싶으면 action에 서버 주소나 formspree 같은 서비스 사용 -->
+      <form action="https://formspree.io/f/mpwgjbno" method="POST">
+        <input type="hidden" name="_subject" value="제스트웨어 홈페이지 견적/문의 도착">
+      
+        <div class="form-row">
+          <label>희망 제품군</label>
+          <select name="제품군">
+            <option value="">(선택)</option>
+            <option>Microsoft</option>
+            <option>Adobe</option>
+            <option>한글과컴퓨터</option>
+            <option>Autodesk</option>
+            <option>기타 / 복수 제품</option>
+          </select>
+        </div>
+      
+        <div class="form-row">
+          <label>구매 수량 / 라이선스 규모</label>
+          <input type="text" name="수량/규모" placeholder="예) 50명, 서버 2대, 부서 단위 등">
+        </div>
+      
+        <div class="form-row">
+          <label>문의 내용 <span style="color:#dc2626;">*</span></label>
+          <textarea name="문의내용" required placeholder="도입 배경, 현재 환경, 필요하신 기능 등을 자유롭게 적어 주세요."></textarea>
+        </div>
+      
+        <div class="form-row">
+          <label>회사명</label>
+          <input type="text" name="회사명">
+        </div>
+      
+        <div class="form-row">
+          <label>담당자 이름 <span style="color:#dc2626;">*</span></label>
+          <input type="text" name="담당자명" required>
+        </div>
+      
+        <div class="form-row">
+          <label>연락처</label>
+          <input type="text" name="연락처" placeholder="예) 010-0000-0000">
+        </div>
+      
+        <div class="form-row">
+          <label>이메일 <span style="color:#dc2626;">*</span></label>
+          <input type="email" name="email" required>
+        </div>
+      
+        <!-- ✔ 개인정보 동의 체크 -->
+        <div class="form-row agree-check">
+          <label>
+            <input type="checkbox" name="개인정보_동의" value="동의함" required>
+            개인정보 수집 및 이용에 동의합니다.
+          </label>
+        </div>
+      
+        <button type="submit" class="btn-primary">문의 보내기</button>
+      </form>
+
+    </div>
+  </div>
+</main>
+
+<footer class="small-footer">
+    제스트웨어 (Zestware) 사업자등록번호: 228-88-00891<br>
+    © Zestware. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
