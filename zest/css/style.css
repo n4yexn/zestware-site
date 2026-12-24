@@ -1,571 +1,308 @@
-/* reset & base */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html, body {
-  height: 100%;
-  margin: 0;
+/* ===== 디자인 토큰: 색·간격은 여기서 한 번에 바꿀 수 있습니다 ===== */
+:root {
+  --brand: #d3161c;        /* 로고의 빨강 */
+  --brand-dark: #a90f14;
+  --ink: #141416;
+  --ink-soft: #54555b;
+  --surface: #f4f4f5;
+  --line: #dfdfe3;
+  --white: #ffffff;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --gap: clamp(12px, 1.6vw, 20px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(48px, 7vw, 96px);
+  --header-h: 72px;
 }
 
+/* ===== 기본 ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
 body {
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;      /* 한글이 단어 중간에서 끊기지 않게 */
+  overflow-wrap: break-word;
 }
 
-main {
-  flex: 1;   /* 내용 부족 시 빈 공간 채우기 */
-}
+main { flex: 1; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -0.025em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-  background: #f4f7fb;
-  color: #111827;
-  line-height: 1.6;
-}
+.container { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-/* HEADER (공통 네비게이션) */
-header {
+/* ===== 헤더 ===== */
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
 }
-
 .header-inner {
-  height: 64px;
+  height: var(--header-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+.logo img { height: 44px; width: auto; }
 
-.logo {
-  display: flex;
-  align-items: center;
-}
-
-.logo img {
-  height: 32px;        /* 로고 높이 조절 (너가 원하는 크기로 수정 가능) */
-  width: auto;
+.site-nav ul { display: flex; gap: 4px; list-style: none; }
+.site-nav a {
   display: block;
-}
-
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 24px;
-  font-size: 14px;
-}
-
-nav a {
-  padding-bottom: 2px;
-  border-bottom: 2px solid transparent;
-  color: #4b5563;
-  transition: 0.2s;
-}
-nav a:hover {
-  color: #111827;
-  border-bottom-color: #2563eb;
-}
-
-/* 현재 페이지 표시용 */
-nav a.active {
-  color: #111827;
-  border-bottom-color: #2563eb;
-  font-weight: 600;
-}
-
-/* PAGE LAYOUT */
-main {
-  padding: 64px 0 80px;
-}
-
-.page-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-
-.page-subtitle {
-  font-size: 14px;
-  color: #6b7280;
-  margin-bottom: 32px;
-}
-
-/* 박스 / 카드 */
-.card {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #e5e7eb;
-  padding: 20px 20px 18px;
-  box-shadow: 0 8px 20px rgba(15,23,42,0.06);
-}
-
-/* 리스트용 */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 20px;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 20px;
-}
-
-@media (max-width: 900px) {
-  .grid-2, .grid-3 {
-    grid-template-columns: minmax(0,1fr);
-  }
-  nav ul { gap: 12px; font-size: 13px; }
-}
-
-/* 버튼 */
-.btn-primary {
-  display: inline-block;
-  padding: 9px 18px;
+  padding: 9px 16px;
   border-radius: 999px;
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 14px;
-  border: none;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background-color .2s, color .2s;
+}
+.site-nav a:hover { background: var(--surface); color: var(--ink); }
+.site-nav a.active { background: var(--ink); color: var(--white); }
+
+.menu-toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  margin-right: -12px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
   cursor: pointer;
-  transition: 0.2s;
 }
-.btn-primary:hover {
-  background: #1d4ed8;
-}
-
-/* FOOTER */
-footer {
-  background: #020617;
-  color: #6b7280;
-  font-size: 11px;
-  padding: 16px 0 18px;
-  text-align: center; 
-}
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* 문의 폼 */
-.form-row {
-  margin-bottom: 16px;
-}
-.form-row label {
+.menu-toggle span {
   display: block;
-  font-size: 13px;
-  margin-bottom: 4px;
+  width: 22px;
+  height: 2px;
+  margin: 6px auto;
+  background: currentColor;
+  transition: transform .25s;
 }
-.form-row input,
-.form-row select,
-.form-row textarea {
-  width: 100%;
-  padding: 8px 10px;
-  font-size: 13px;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
-  outline: none;
-}
-.form-row textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-.form-row small {
-  font-size: 11px;
-  color: #9ca3af;
-}
-/* 개인정보 동의 영역 */
-.agree-title {
-  font-size: 13px;
-  margin-bottom: 4px;
-}
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
-.agreement-box {
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  padding: 12px 14px;
-  background: #f9fafb;
-  font-size: 12px;
-  color: #4b5563;
-  line-height: 1.7;
-  max-height: 180px;      /* 글이 길어질 때 대비 */
-  overflow-y: auto;       /* 넘치면 안에서만 스크롤 */
-  white-space: pre-line;  /* 줄바꿈(\n) 유지 */
-}
-
-.agreement-check label {
-  display: flex;
+/* ===== 버튼 ===== */
+.btn {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-}
-
-.agreement-check input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-}
-.agree-check label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: #374151;
-  cursor: pointer;
-}
-
-.agree-check input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-}
-/* 솔루션(제품군) 카드 레이아웃 */
-.vendor-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.vendor-card {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #e5e7eb;
-  padding: 20px 22px 18px;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.vendor-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.vendor-logo img {
-  height: 32px;   /* 로고 크기 여기서 통일 */
-  width: auto;
-  display: block;
-}
-
-.vendor-name {
-  font-size: 16px;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
 }
+.btn-primary { background: var(--brand); color: var(--white); }
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-outline { border-color: #b9b9c0; }
+.btn-outline:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.btn-small { min-height: 44px; padding: 8px 20px; font-size: 15px; }
 
-.vendor-desc {
-  font-size: 13px;
-  color: #6b7280;
-}
-
-.vendor-actions {
-  margin-top: 6px;
-  text-align: right;
-}
-
-.vendor-actions .btn-primary {
-  font-size: 13px;
-  padding: 7px 16px;
-}
-
-@media (max-width: 900px) {
-  .vendor-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.vendor-top{
-  display:flex;
-  align-items:flex-start;
-  gap:14px;
-}
-
-.vendor-brand{
-  flex:0 0 auto;
-  display:flex;
-  align-items:center;
-  height:40px;            /* 상단 라인 높이 고정 */
-}
-
-.vendor-brand img{
-  height:28px;            /* 로고는 작게, 깔끔하게 */
-  width:auto;
-}
-
-.vendor-titles{
-  min-width:0;
-}
-
-.vendor-product{
-  font-size:18px;         /* 제품명은 확실히 크게 */
-  font-weight:800;
-  letter-spacing:-0.02em;
-  line-height:1.2;
-}
-
-.vendor-byline{
-  font-size:12px;
-  color:#9ca3af;
-  margin-top:4px;
-}
-
-.vendor-chips{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:10px;
-}
-
-.chip{
-  font-size:12px;
-  color:#374151;
-  background:#f3f4f6;
-  border:1px solid #e5e7eb;
-  padding:6px 10px;
-  border-radius:999px;
-}
-
-.vendor-desc{
-  margin-top:6px;
-  font-size:13px;
-  color:#6b7280;
-}
-
-/* 버튼을 더 “정돈된” 위치로: 카드 하단에 붙이기 */
-.vendor-card{
-  position:relative;
-  padding:20px 22px 18px;
-}
-
-.vendor-actions{
-  margin-top:auto;        /* 내용이 짧아도 버튼이 아래로 */
-  padding-top:10px;
-  text-align:right;
-}
-.vendor-card{
-  background:#fff;
-  border:1px solid #e5e7eb;
-  border-radius:16px;
-  padding:18px;
-  box-shadow:0 8px 18px rgba(15,23,42,0.06);
-
-  display:flex;
-  flex-direction:column;
-}
-.vendor-actions{ margin-top:auto; }
-
-.vendor-chips.left {
-  margin-left: 42px; /* 로고 폭만큼 들여쓰기 */
-  margin-top: 6px;
-}
-
-/* ===== Home Hero Layout ===== */
-.home-hero{
-  min-height: calc(100vh - 64px); /* header 높이 */
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* 정확히 반반 */
-}
-
-/* 왼쪽 텍스트 영역 */
-.home-hero__left{
-  background: #f4f7fb; /* 기존 페이지 배경과 통일 */
-  display: flex;
-  align-items: center;
-}
-
-/* ❗텍스트를 화면 중앙 쪽으로 끌어오는 핵심 */
-.home-hero__inner{
-  width: 100%;
-  max-width: 560px;
-  margin-left: auto;      /* ← 이게 포인트 */
-  padding: 0 48px;
-}
-
-/* 타이틀 */
-.home-hero__title{
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  margin-bottom: 24px;
-}
-
-/* 설명 */
-.home-hero__desc{
-  font-size: 14px;
-  line-height: 1.9;
-  color: #374151;
-  margin-bottom: 28px;
-}
-
-/* 버튼 */
-.home-hero__cta{
-  display: flex;
-  gap: 12px;
-}
-
-.btn-outline{
-  background: transparent;
-  border: 1px solid #2563eb;
-  color: #2563eb;
-}
-.btn-outline:hover{
-  background: rgba(37,99,235,0.08);
-}
-
-/* 오른쪽 이미지 영역 */
-.home-hero__right{
-  background-image: url("../images/homeimage.jpg"); /* ← 네가 올린 사진 */
-  background-size: cover;
-  background-position: center;
-  position: relative;
-}
-
-/* 텍스트와 자연스럽게 이어지는 그라데이션 */
-.home-hero__right::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background: linear-gradient(
-    90deg,
-    rgba(244,247,251,1) 0%,
-    rgba(244,247,251,0.65) 12%,
-    rgba(0,0,0,0) 35%
-  );
-}
-
-/* 반응형 */
-@media (max-width: 900px){
-  .home-hero{
-    grid-template-columns: 1fr;
-  }
-  .home-hero__right{
-    height: 42vh;
-  }
-  .home-hero__inner{
-    margin: 0 auto;
-    padding: 40px 20px;
-  }
-  .home-hero__title{
-    font-size: 34px;
-  }
-  .home-hero__right::before{
-    pointer-events: none;
-  }
-}
-
-.directions-card { padding: 18px; }
-
-.section-title { font-size: 16px; margin-bottom: 12px; }
-
-.directions-grid{
+/* ===== 메인 ===== */
+.home-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: start; /* center 말고 start */
+  min-height: calc(100vh - var(--header-h) - 100px);
+  min-height: calc(100svh - var(--header-h) - 100px);
 }
-
-.directions-map{
+.home-hero__left { display: flex; align-items: center; }
+.home-hero__inner {
   width: 100%;
-  height: 220px;          /* 여기서 높이 고정 */
-  border-radius: 12px;
-  overflow: hidden;
+  max-width: 620px;          /* 컨테이너(1240px)의 절반: 로고와 왼쪽 선을 맞춤 */
+  margin-left: auto;
+  padding: var(--section) var(--gutter);
+}
+.home-hero__title {
+  font-size: clamp(35px, 3.8vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.home-hero__desc { margin-top: 28px; font-size: clamp(16px, 1.3vw, 18px); color: var(--ink-soft); }
+.home-hero__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+.home-hero__right { position: relative; min-height: 320px; overflow: hidden; }
+.home-hero__right img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
 }
 
-.directions-info p{
-  margin: 0;
+/* ===== 서브페이지 제목 ===== */
+.page-head {
+  background:
+    linear-gradient(90deg, rgba(20,20,22,.94) 20%, rgba(20,20,22,.6)),
+    var(--ink) url("../images/homeimage-1800.webp") 50% 62% / cover;
+  color: var(--white);
+  padding-block: clamp(56px, 8vw, 112px) clamp(36px, 4.5vw, 60px);
+}
+.page-title { font-size: clamp(34px, 5vw, 60px); font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; }
+.page-subtitle { margin-top: 8px; font-size: clamp(16px, 1.6vw, 20px); color: #d0d0d5; }
+.lead {
+  max-width: 34em;
+  margin-bottom: clamp(28px, 4vw, 48px);
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 500;
   line-height: 1.6;
+  letter-spacing: -0.015em;
 }
-.directions-card{
-  width: 100%;
-  max-width: 1090px;   /* ← 여기 숫자 바꾸면 바로 변함 */
-  margin: 0 auto;
-  justify-self: center; /* ✅ grid의 stretch 해제 */
-  margin-top: 30px;
-}
-/* 주요고객 네트워크 이미지 */
-.partners-visual {
-  margin-top: 48px;
+.lead p + p { margin-top: 1em; }
+.lead strong { color: var(--brand); font-weight: 700; }
+
+/* ===== 카드 ===== */
+.grid-2, .grid-3, .vendor-grid { display: grid; gap: var(--gap); }
+.grid-2, .vendor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.card { padding: clamp(24px, 3vw, 40px); border-radius: var(--radius); background: var(--surface); }
+.card h2 { margin-bottom: 16px; font-size: clamp(20px, 1.9vw, 24px); font-weight: 700; }
+.card p { color: var(--ink-soft); }
+.card--dark { background: var(--ink); color: var(--white); }
+.card--dark p { color: #d0d0d5; }
+
+/* 사업영역 */
+.service { display: flex; flex-direction: column; min-height: 340px; }
+.service svg { width: 48px; height: 48px; margin-bottom: auto; color: var(--brand); }
+.service h2 { margin: 40px 0 12px; }
+
+/* 회사 개요 */
+.facts > div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 12px; padding-block: 11px; border-top: 1px solid var(--line); }
+.facts > div:first-child { border-top: 0; padding-top: 0; }
+.facts dt { font-weight: 600; }
+.facts dd { color: var(--ink-soft); }
+
+/* 오시는 길 */
+.directions-card { margin-top: var(--gap); }
+.directions-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(20px, 3vw, 40px); }
+.directions-map { display: block; width: 100%; height: 360px; border: 0; border-radius: var(--radius-sm); background: var(--line); }
+.directions-info h3 { margin-bottom: 6px; font-size: 17px; }
+.directions-info p + h3 { margin-top: 24px; }
+
+/* ===== 솔루션 ===== */
+.vendor-card {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);     /* 로고 이미지 배경이 흰색이라 카드도 흰색 유지 */
+  transition: border-color .2s;
 }
+.vendor-card:hover { border-color: var(--ink); }
+.vendor-logo { display: flex; align-items: center; height: 56px; margin-bottom: 18px; }
+.vendor-logo img { width: auto; height: auto; max-width: 150px; max-height: 44px; }
+.vendor-name { font-size: 22px; font-weight: 700; }
+.vendor-desc { margin-top: 8px; color: var(--ink-soft); }
+.vendor-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 24px; list-style: none; }
+.chip { padding: 5px 12px; border-radius: 999px; background: var(--surface); font-size: 14px; }
+.vendor-card .btn { align-self: flex-start; margin-top: auto; }
 
-.partners-visual img {
-  width: 100%;
-  max-width: 900px;   /* ← 크기 조절 포인트 */
-  height: auto;
-}
-
-.page-title {
-  text-align: center;
-  font-size: 38px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.page-subtitle {
-  text-align: center;
-  font-size: 20px;
-  color: #888;
-  margin-bottom: 50px;
-}
-
-.clients-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-}
-
+/* ===== 주요고객 ===== */
+.clients-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); list-style: none; }
 .client-card {
-  background: #f5f5f5;
-  height: 180px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 20px;
-  font-weight: 600;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
+  display: grid;
+  place-items: center;
+  min-height: clamp(112px, 15vw, 190px);
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  transition: background-color .2s, color .2s;
+}
+.client-card:hover { background: var(--ink); color: var(--white); }
+
+/* ===== 문의 폼 ===== */
+.contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gap); max-width: 920px; margin-inline: auto; }
+.form-row--full { grid-column: 1 / -1; }
+.form-row label { display: block; margin-bottom: 8px; font-weight: 600; }
+.required { color: var(--brand); }
+.form-row input:not([type="checkbox"]), .form-row select, .form-row textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid #8d8e96;
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--ink);
+  font: inherit;               /* 16px 이상이어야 아이폰에서 입력 시 화면이 확대되지 않음 */
+}
+.form-row select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23141416' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.form-row textarea { display: block; min-height: 180px; resize: vertical; }
+.form-row ::placeholder { color: #6d6e76; opacity: 1; }
+.form-row :is(input, select, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+.agree-check label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; cursor: pointer; }
+.agree-check input { flex: none; width: 22px; height: 22px; accent-color: var(--brand); }
+.contact-form .btn { justify-self: start; }
+
+/* ===== 푸터 ===== */
+.site-footer { padding-block: 24px; background: var(--ink); color: #b4b4bb; font-size: 14px; text-align: center; }
+.nowrap { white-space: nowrap; }
+
+/* ===== 반응형 ===== */
+@media (max-width: 900px) {
+  .grid-3, .directions-grid { grid-template-columns: minmax(0, 1fr); }
+  .service { min-height: 0; }
+  .service h2 { margin-top: 28px; }
+  .directions-map { height: 280px; }
+  .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.client-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
-}
+@media (max-width: 760px) {
+  :root { --header-h: 64px; }
+  .logo img { height: 38px; }
 
-/* 반응형 */
-@media (max-width: 1024px) {
-  .clients-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .menu-toggle { display: block; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    padding: 8px var(--gutter) 20px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 32px rgba(20, 20, 22, .12);
   }
+  .site-nav.is-open { display: block; }
+  .site-nav ul { flex-direction: column; }
+  .site-nav a { padding: 13px 18px; font-size: 18px; }
+
+  .grid-2, .vendor-grid, .contact-form { grid-template-columns: minmax(0, 1fr); }
+  .contact-form .btn { justify-self: stretch; }
+
+  .home-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .home-hero__inner { max-width: none; padding-block: 44px 40px; }
+  .home-hero__desc br { display: none; }
 }
 
-@media (max-width: 600px) {
-  .clients-grid {
-    grid-template-columns: 1fr;
-  }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }

@@ -1,21 +1,28 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>제스트웨어 | 회사소개</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회사소개 | 제스트웨어(zestware)</title>
+  <meta name="description" content="제스트웨어는 소프트웨어 라이선스 공급 및 IT 솔루션 유통, 기술 컨설팅을 주력으로 하는 소프트웨어 기술 영업 전문 기업입니다.">
+  <link rel="canonical" href="https://zestware.co.kr/company">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
-  <!-- 공통 헤더 (회사소개 탭 활성화) -->
-  <header>
+  <header class="site-header">
     <div class="container header-inner">
-        <a href="index.html" class="logo">
-          <img src="images/zestlogo1.png" alt="Zestware 로고">
-          </a>
-      <nav>
+      <a href="index.html" class="logo">
+        <img src="images/zestlogo1.png" alt="Zestware 로고" width="444" height="190">
+      </a>
+      <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
         <ul>
-          <li><a href="company.html">회사소개</a></li>
+          <li><a href="company.html" class="active" aria-current="page">회사소개</a></li>
           <li><a href="business.html">사업영역</a></li>
           <li><a href="solutions.html">솔루션</a></li>
           <li><a href="clients.html">주요고객</a></li>
@@ -26,55 +33,60 @@
   </header>
 
   <main>
-    <div class="container">
-      <h1 class="page-title">회사소개</h1>
-      <p class="page-subtitle">About Zestware</p>
+    <div class="page-head">
+      <div class="container">
+        <h1 class="page-title">회사소개</h1>
+        <p class="page-subtitle">About Zestware</p>
+      </div>
+    </div>
 
-      <div class="card" style="margin-bottom:24px;">
+    <div class="container section">
+      <div class="lead">
         <p>
           제스트웨어는 소프트웨어 라이선스 공급 및 IT 솔루션 유통, 기술 컨설팅을 주력으로 하는
-          <strong>소프트웨어 기술 영업 전문 기업</strong>입니다.<br><br>
+          <strong>소프트웨어 기술 영업 전문 기업</strong>입니다.
+        </p>
+        <p>
           고객사의 산업과 업무 환경을 이해하고, 가성비·확장성·안정성을 함께 고려한
           최적의 솔루션 조합을 제안합니다.
         </p>
       </div>
 
       <div class="grid-2">
-        <div class="card">
-          <h2 style="font-size:16px;margin-bottom:10px;">회사 개요</h2>
-          <p><strong>회사명</strong> : 제스트웨어 (zestware)</p>
-          <p><strong>대표자명</strong> : 이은성</p>
-          <p><strong>설립일</strong> : 2018년 4월 11일</p>
-          <p><strong>업종</strong> : 소프트웨어 및 IT 솔루션 도소매 (G4731)</p>
-          <p><strong>사업자등록번호</strong> : 228-88-00891</p>
-          <p><strong>법인등록번호</strong> : 110111-6716893</p>
-        </div>
+        <section class="card">
+          <h2>회사 개요</h2>
+          <dl class="facts">
+            <div><dt>회사명</dt><dd>제스트웨어 (zestware)</dd></div>
+            <div><dt>대표자명</dt><dd>이은성</dd></div>
+            <div><dt>설립일</dt><dd>2018년 4월 11일</dd></div>
+            <div><dt>업종</dt><dd>소프트웨어 및 IT 솔루션 도소매 (G4731)</dd></div>
+            <div><dt>사업자등록번호</dt><dd>228-88-00891</dd></div>
+            <div><dt>법인등록번호</dt><dd>110111-6716893</dd></div>
+          </dl>
+        </section>
 
-        <div class="card">
-          <h2 style="font-size:16px;margin-bottom:10px;">인사말</h2>
+        <section class="card card--dark">
+          <h2>인사말</h2>
           <p>
             제스트웨어는 고객과 동반성장하는 종합 IT 서비스로서 일반소프트웨어 및 백신은 물론 문서보안, 백업, 그룹웨어, PC보안 등
-          고객의 Needs를 위해 존재하는 회사입니다. 어떠한 요구사항에도 발빠르게 대처할 수 있도록 하겠습니다.
+            고객의 Needs를 위해 존재하는 회사입니다. 어떠한 요구사항에도 발빠르게 대처할 수 있도록 하겠습니다.
           </p>
-        </div>
+        </section>
       </div>
-    </div>
-    <div class="container">
-    <div class="grid-2">
-      <section class="card directions-card" style="grid-column: 1 / -1;">
-        <h2 class="section-title">오시는 길</h2>
-    
+
+      <section class="card directions-card">
+        <h2>오시는 길</h2>
         <div class="directions-grid">
           <iframe
             class="directions-map"
-            src="https://www.google.com/maps?q=서울특별시+강서구+양천로+551-24&output=embed"
-            loading="lazy">
-          </iframe>
-    
+            title="제스트웨어 위치 지도"
+            src="https://www.google.com/maps?q=서울특별시+강서구+양천로+551-24&amp;output=embed"
+            loading="lazy"></iframe>
           <div class="directions-info">
-            <p><strong>주소</strong><br>서울특별시 강서구 양천로 551-24 한화비즈메트로 2차</p>
-            <p style="margin-top:10px;">
-              <strong>교통 안내</strong><br>
+            <h3>주소</h3>
+            <p>서울특별시 강서구 양천로 551-24 한화비즈메트로 2차</p>
+            <h3>교통 안내</h3>
+            <p>
               · 지하철: 9호선 증미역 인근<br>
               · 버스: 양천로 방면 버스 이용<br>
               · 자가용: 건물 내 주차 가능
@@ -83,12 +95,14 @@
         </div>
       </section>
     </div>
-  </div>
   </main>
 
-  <footer class="small-footer">
-    제스트웨어 (zestware) 사업자등록번호: 228-88-00891<br>
-    © zestware. All Rights Reserved.
+  <footer class="site-footer">
+    <div class="container">
+      제스트웨어 (zestware) 사업자등록번호: <span class="nowrap">228-88-00891</span><br>
+      © zestware. All Rights Reserved.
+    </div>
   </footer>
+
 </body>
 </html>
